@@ -1,0 +1,42 @@
+
+{
+  "name": "Fish Zen Drift",
+  "short_name": "FishZen",
+  "description": "A beautiful, zen-inspired mobile game where you guide graceful koi fish through tranquil ponds",
+  "start_url": "/",
+  "display": "fullscreen",
+  "background_color": "#4682b4",
+  "theme_color": "#4682b4",
+  "orientation": "landscape-primary",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-192x192.png", 
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "lang": "en",
+  "scope": "/",
+  "screenshots": [
+    {
+      "src": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=540&h=720&fit=crop",
+      "sizes": "540x720",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1482938289607-e9573fc25ebb?w=1024&h=593&fit=crop",
+      "sizes": "1024x593", 
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ]
+}
