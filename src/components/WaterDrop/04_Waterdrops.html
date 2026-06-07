@@ -1,0 +1,384 @@
+﻿<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta name="description" content="Sunshine2k's private homepage about programming." />
+    <meta name="author" content="Sunshine2k" />
+    <meta name="keywords" content="Programming, Coding, Algorithms, Graphics, Canvas, HTML, Typescript, Water drop, Water ripple, Water effect" />
+    <meta charset="utf-8" />
+    <title>Sunshine's Homepage - Water drop effect (Typescript)</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLW96X8JT5"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-PLW96X8JT5');
+    </script>
+    <style type="text/css">
+
+        * {
+            font-family: Verdana, Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            line-height: 18px;
+        }
+
+        p, li {
+            line-height: 20px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        label, input {
+            margin: 4px;
+        }
+
+        h1 {
+            font-family: Verdana, Arial, Helvetica, sans-serif;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        h2 {
+            font-family: Verdana, Arial, Helvetica, sans-serif;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        h3 {
+            font-family: Verdana, Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .articleHeadLine {
+            font-family: Verdana, Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 26px;
+            color: #FFFFFF;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+            background-color: #FFCC66;
+            box-shadow: rgb(50,50,50) 1px 1px 2px, rgb(150,150,150) 4px 4px 4px;
+            border-radius: 5px;
+        }
+
+        footer > p {
+            text-align: center;
+        }
+
+        div.yellowcircle {
+            background: #FF9900;
+            width: 8px;
+            height: 8px;
+            border-radius: 8px;
+            vertical-align: baseline;
+            display: inline-block
+        }
+
+        /* Info / warnings / caution boxes */
+        div.infobox1 {
+            background-color: #FFE5B2;
+            border-radius: 6px;
+            padding: 0px 5px 5px 5px;
+            border: groove thin ##FEE994;
+            box-shadow: #938C8C 1px 1px 2px;
+        }
+
+        span.formula {
+            font-family: Consolas, 'Courier New', Courier, monospace;
+            font-size: 10pt;
+        }
+
+        div.codetable {
+            font: 9pt Consolas, "Courier New", Courier, monospace;
+            font-style: normal;
+            font-weight: normal;
+            font-variant: normal;
+            border: dashed blue 1px;
+            background-color: rgb(255, 250, 250);
+            padding: 2px;
+            line-height: 14px;
+        }
+
+        .codetable > span {
+            font: 9pt Consolas, "Courier New", Courier, monospace;
+        }
+
+        .codetable > span.codekw {
+            color: #0000CC;
+        }
+
+        .codetable > span.codecomment {
+            color: #006600;
+        }
+
+        .buftable {
+            float:left; 
+            margin-right: 40px;
+            border-style: hidden;
+        }
+
+        .buftd {
+            border-width: 1px;
+            border-style: dashed;
+            border-color: gray;
+            padding: 10px;
+            width: 20px;
+            font-size: 11px;
+        }
+
+    </style>
+
+    <script src="GraphicUtil/Util.js"></script>
+    <script src="GraphicUtil/GraphicsLoop.js"></script>
+    <script src="app.js"></script>
+</head>
+<body>
+    <div class="articleHeadLine">
+        Water ripples / Water drops - Graphic effect (Typescript)
+    </div>
+
+    <br>
+    <div class="yellowcircle"> </div>
+    <span style="vertical-align: baseline; font-weight:bold">
+        <a href="http://www.sunshine2k.de/Files/TypescriptGraphics/04_WaterDrops.zip">Download Typescript (Visual Studio 2017 project) source code</a> (613kb)
+    </span>
+
+    <p>
+        This page shows the graphic effect of a water ripples caused by water drops.
+    </p>
+    <canvas id="cvs" width="640" height="360" style="background-color: black"></canvas>
+
+    <br />
+
+    <!-- same name of radiobuttons group them together -->
+    <fieldset style="width:620px">
+        <legend>Drawing mode</legend>
+
+        <input type="radio" id="radiobutton_drawmode_blackwhite" name="radiobuttonset_drawmode" checked="checked" />
+        <label for="radiobutton_drawmode_blackwhite">Black &amp; White</label>
+        <input type="radio" id="radiobutton_drawmode_image" name="radiobuttonset_drawmode" disabled />
+        <label for="radiobutton_drawmode_image">Image based</label>
+    </fieldset>
+
+    <fieldset style="width:620px">
+        <legend>Water drop creation mode</legend>
+
+        <input type="radio" id="radiobutton_waterdropcreation_mousemove" name="radiobuttonset_waterdropcreation" checked="checked" />
+        <label for="radiobutton_waterdropcreation_mousemove">Create drops by mouse movement</label>
+        <input type="radio" id="radiobutton_waterdropcreation_random" name="radiobuttonset_waterdropcreation" />
+        <label for="radiobutton_waterdropcreation_random">Create drops randomly</label>
+    </fieldset>
+
+    <fieldset style="width:620px">
+        <legend>Algorithm parameters</legend>
+
+        <label style="font-family: Verdana, 'Courier New'; font-size: small">Damping factor: </label>
+        <input type="range" id="range_dampingfactor" name="range_dampingfactor"
+               min="0.900" max="0.999" value="0.985" step="0.001" style="vertical-align:middle; width:400px;">
+        <label style="font-family: Verdana, 'Courier New'; font-size: small" id="range_dampingfactor_value_id"></label>
+
+    </fieldset>
+
+    <br />
+    <button id="button_fullscren">Switch to full screen</button>
+
+    <br>
+    <hr style="border: 1px solid rgb(200, 200, 200);">
+
+    <p>
+        Above the implementation of a water ripple effect is shown. It is implemented in Typescript using HTML5 canvas.<br />
+        Feel free to download the source code at the top of the page to check out how it works.
+    </p>
+
+    <h3>Usage notes:</h3>
+    <p>
+        Move the mouse cursor on above black canvas to create water drops under the cursor. Alternatively, switch the mode to random water drop creation
+        for the effect of falling water drops onto the canvas.<br />
+        After the background image is loaded, it is possible to switch to image mode so that the water drop effect is not only black and white, but creates
+        a ripple effect on an image.<br />
+        The damping factor defines how fast the water drop waves are soften.<br />
+    </p>
+
+
+    <h3>Implementation notes:</h3>
+    <p>
+        The underlying concept with the base algorithm (for black and white) is quite easy and very elegant. It is taken from <a href="#ref1">[1]</a>, thus it is not my invention.<br />
+        Without repeating the whole article, here a short summary of the key points:
+    </p>
+    <ul>
+        <li>Each pixel has a height value, representing the height of the water ripple at this position. In practice, such a buffer is implemented as a two-dimensional array with the same size as the image / canvas.</li>
+        <li>However, one buffer is not sufficient to represent the movement of the water ripples. Two such buffers are needed, one for the previous frame and one for the current frames.</li>
+        <li>At the beginning, both buffers are zero-initialized (no ripples exist).</li>
+        <li>To create a water drop, at least one value is set to a value unequal to zero.</li>
+        <li>This value will spread out in a circle, creating the illusion of a water ripple, according to following formula.</li>
+    </ul>
+
+    <div class="infobox1">
+        Formula:<br />
+        <span class="formula">CurrentBuffer[x][y] = (PreviousBuffer[x - 1][y] + PreviousBuffer[x + 1][y] + PreviousBuffer[x][y - 1] + PreviousBuffer[x][y + 1] ) / 2 - CurrentBuffer[x][y]</span>
+    </div>
+
+    <p>
+        In short, the new current height value is an average value (smoothened value) of the previous four neighbour values (multiplied by factor 2) combined with the vertical velocity (see <a href="#ref1">[1]</a> for a deeper explanation).<br /><br />
+
+        The new current value is multiplied by a factor < 1 so that is slowly damped (and will vanish after some time).<br />
+        At the end of one cycle, the CurrentBuffer and the PreviousBuffer are swapped, so both buffers exchange their roles in each cycle.
+    </p>
+
+    <p>In the following, the complete algorithm for propagating the water ripples is shown:</p>
+
+    <div class="codetable">
+        <span class="codekw">public void</span> UpdateHeightMaps()<br>{<br>
+        &nbsp;&nbsp;&nbsp; <span class="codekw">for</span> (<span class="codekw">int</span> x = 1; x &lt; width - 1; x++) {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="codekw">for</span> (<span class="codekw">int</span> y = 1; y &lt; height - 1; y++) {<br>
+        <br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; currentBuffer[x][y] =<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (previousBuffer[x - 1][y] +<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; previousBuffer[x + 1][y] +<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; previousBuffer[x][y - 1] +<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; previousBuffer[x][y + 1]) / 2<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; - currentBuffer[x][y];<br>
+        <br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; currentBuffer[x][y] = currentBuffer[x][y] * dampingFactor;<br>
+        <br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="codekw">if</span> (currentBuffer[x][y] &lt; 1)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; currentBuffer[x][y] = 0;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        }
+    </div>
+    <br />
+
+    <p>
+        In the following, the first few cycles of the height map evolution are shown, after one value in the center of the height map is set to a value unequal to zero:
+        <br />
+    </p>
+
+    <div align="center">
+        <div style="float:left; margin-left: 50px; text-align:center">
+            <table class="buftable">
+                <tr><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td></tr>
+                <tr><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td></tr>
+                <tr><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">-10</td><td class="buftd">0</td><td class="buftd">0</td></tr>
+                <tr><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td></tr>
+                <tr><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td></tr>
+            </table>
+            <p style="margin-right: 40px; font-size: 11px">Cycle 0</p>
+        </div>
+
+        <div style="float: left; margin-left: 50px; text-align: center">
+            <table class="buftable">
+                <tr><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td></tr>
+                <tr><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td></tr>
+                <tr><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">10</td><td class="buftd">0</td><td class="buftd">0</td></tr>
+                <tr><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td></tr>
+                <tr><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td></tr>
+            </table>
+            <p style="margin-right: 40px; font-size: 11px">Cycle 1</p>
+        </div>
+
+        <div style="float: left; margin-left: 50px; text-align: center">
+            <table class="buftable">
+                <tr><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td></tr>
+                <tr><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">5</td><td class="buftd">0</td><td class="buftd">0</td></tr>
+                <tr><td class="buftd">0</td><td class="buftd">5</td><td class="buftd">0</td><td class="buftd">5</td><td class="buftd">0</td></tr>
+                <tr><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">5</td><td class="buftd">0</td><td class="buftd">0</td></tr>
+                <tr><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td></tr>
+            </table>
+            <p style="margin-right: 40px; font-size: 11px">Cycle 2</p>
+        </div>
+
+        <div style="float: left; margin-left: 50px; text-align: center">
+            <table class="buftable">
+                <tr><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">2</td><td class="buftd">0</td><td class="buftd">0</td></tr>
+                <tr><td class="buftd">0</td><td class="buftd">5</td><td class="buftd">0</td><td class="buftd">5</td><td class="buftd">0</td></tr>
+                <tr><td class="buftd">2</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">2</td></tr>
+                <tr><td class="buftd">0</td><td class="buftd">5</td><td class="buftd">0</td><td class="buftd">5</td><td class="buftd">0</td></tr>
+                <tr><td class="buftd">0</td><td class="buftd">0</td><td class="buftd">2</td><td class="buftd">0</td><td class="buftd">0</td></tr>
+            </table>
+            <p style="margin-right: 40px; font-size: 11px">Cycle 3</p>
+        </div>
+
+        <div style="clear:both"></div>
+    </div>
+
+
+
+
+    <h3>Visualization:</h3>
+    <h5>Black and white mode:</h5>
+    <p>
+        Drawing the water ripples in black and white only is easy as only gray-scale pixels are drawn. By default, each pixel is black. If a height value is unequal to 0,
+        it is clampled into range [0, 255] and this value is used for each component R, G and B to get a gray-scale color respresenting the height of a water ripple.
+    </p>
+
+    <h5>Image mode:</h5>
+    <p>
+        Overlaying the water ripples on an image is more interesting. It raises the question how to modify the existing image pixels by using the current height map?<br />
+        The height map is used to calculate the gradient for each pixel, for x-direction and y-direction. Here, the gradient is defined as the difference between the left and right neighbor (x-gradient) and between the top and bottom neighbot (y-gradient).
+        If a gradient is unequal to zero, meaning there is water ripple causing the difference in the height, this gradient value is used as offset value: After checking for value for valid bounds, it is used to as offset to the actual current position access the RGBA value of the image.<br />
+        Here the simple procedure in pseudo code that produces the nice ripple effect on an image:
+    </p>
+
+    <div class="codetable">
+        <span class="codekw">for</span> (<span class="codekw">int</span> x = 1; x &lt; Width - 1; x++)<br>
+        {<br>
+        &nbsp; <span class="codekw">for</span> (<span class="codekw">int</span> y = 1; y &lt; Height - 1; y++)<br>
+        &nbsp; {<br>
+        &nbsp;&nbsp;&nbsp; <span class="codekw">int</span> xGradient = CurrentBufferValue(x - 1, y) - CurrentBufferValue(x + 1, y);<br>
+        &nbsp;&nbsp;&nbsp; <span class="codekw">int</span> yGradient = CurrentBufferValue(x, y - 1) - CurrentBufferValue(x, y + 1);<br>
+        &nbsp;&nbsp;&nbsp; <span class="codekw">if</span> ( (xGradient != 0) || (yGradient != 0))<br>
+        &nbsp;&nbsp;&nbsp; {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="codecomment">// clip</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="codekw">if</span> (x + xGradient >= Width - 1) xGradient = Width - x - 1;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="codekw">if</span> (y + yGradient >= Height - 1) yGradient = Height - y - 1;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="codekw">if</span> (x + xGradient &lt; 0) xGradient = -x;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="codekw">if</span> (y + yGradient &lt; 0) yGradient = -y;<br>
+        <br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="codecomment">// copy RBG with offset</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; new_pixel(x, y) = original_image_pixel(x + xGradient, y + yGradient)<br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        &nbsp;&nbsp;&nbsp; <span class="codekw">else</span><br>
+        &nbsp;&nbsp;&nbsp; {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="codecomment">// copy the image color value directly to the screen</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; new_pixel(x, y) = original_image_pixel(x, y):<br>
+        &nbsp;&nbsp;&nbsp; }<br>
+        &nbsp; }<br>
+        }
+    </div>
+
+    <br />
+
+    <p>
+        That's it for now, hope you learned something new. Go on and check out the source code for more details.
+    </p>
+    <br />
+    <hr />
+
+    <h4>References</h4>
+    <a id="ref1"> </a>[1]<a href="https://web.archive.org/web/20160418004149/http://freespace.virgin.net/hugo.elias/graphics/x_water.htm" target="_blank"> 2D Water</a><br>
+    <br>
+
+
+    <h4>History</h4>
+    <p>
+        2023/12/03: Initial release.<br>
+    </p>
+
+
+    <br />
+    <footer>
+        <hr>
+        <p>This site is part of <a href="http://www.sunshine2k.de">Sunshine's Homepage</a></p>
+    </footer>
+
+</body>
+</html>
